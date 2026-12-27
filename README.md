@@ -17,6 +17,27 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 
 > **🎓 Taking this bootcamp in a class?** Two pages, two jobs. At the start of the semester, set up with the **[Student Guide](docs/student-guide.md#start-here-at-the-start-of-the-semester)**: what you need, Step 00 and the two bootcamp skills, how classes work, the free route, the fast track, grading and the rules. Every week after that, work from **[Your class, week by week](docs/classes/README.md)** and the class's workspace: the reading before class, a 3-hour plan, today's prompts copied from the steps, and the home work. The [semester edition](docs/semester-edition.md) has the timetable of the 20 classes. In a class you submit after each milestone; on your own, you submit once at the end.
 
+## Career Guide 2027: where this bootcamp can take you
+
+<a href="https://agentfactory.panaversity.org/career-guide/"><img src="assets/career-guide-2027.jpg" alt="Cover of the Career Guide 2027, Powerful Combinations for the AI Era: AI plus your field plus experience. An experienced professional, a young person with a laptop, and a parent with a child stand on a road that leads to a city at sunrise" width="720"></a>
+
+> **Make AI your foundation.**<br>
+> **Make domain expertise your specialization.**<br>
+> **Make experience your advantage.**<br>
+> **Make solving real problems your career.**
+
+Panaversity's free guide is for seasoned professionals, those starting their careers, and parents. Here it is in one minute:
+
+1. **What is changing.** AI now does the routine part of many jobs, and beginners feel it first. A degree alone is no longer enough, and neither is experience alone.
+2. **What to do about it.** Combine AI with a field you know well, then add experience.
+3. **How far to go.** Level 1 is using and managing AI in your own field, with no coding. It is for everyone. Level 2 is building AI that other people use.
+4. **Where it leads.** You can be excellent in your own profession, work with clients as an engineer, or start a company.
+5. **How to begin.** In 90 days, finish one small piece of work that another person uses. You can start free.
+
+**Where this bootcamp fits.** This bootcamp is **Level 2**, and follows [MCP Apps](https://github.com/panaversity/learn-mcp). You build an AI Worker that does a job and gets better at it. It completes the general route, which starts with [AI at Work](https://github.com/panaversity/learn-ai-at-work).
+
+**[Read the Career Guide](https://agentfactory.panaversity.org/career-guide/)** or **[download the PDF](https://agentfactory.panaversity.org/downloads/career-guide.pdf)** to share with family and friends.
+
 ## Three layers of AI, and the next one: where this bootcamp fits
 
 As of December 2026, OpenAI and Anthropic ship the same three layers of AI product: **chat** (ChatGPT, Claude), **proactive** (OpenAI Dots, Claude Duet) and **hands-on** (OpenAI Skydive, Claude in Chrome). The fourth, **physical**, is our forecast for 2027 and beyond. These layers are the map that ties all the Panaversity bootcamps together, from using AI at work to building workers that run machines.
@@ -157,7 +178,7 @@ This bootcamp follows the **[Panaversity AI Method](docs/panaversity-ai-method.m
 Two skills are the bootcamp's own, made for these steps. Add them to your Claude account in Step 00: upload the zips in [`skills/`](skills/) under **Customize → Skills**. (They are also in `.claude/skills/`, so the Code tab and cloud sessions have them already.)
 
 - **work-checker** checks a step before you commit it. Code checks the files and run evidence the step asks for, `NOTES.md` (your route and hours, the Decisions table, the practice record and the reflection), that your design call was committed before the code that builds it, secrets, what must never be committed and the bootcamp's stack, tenancy and safety rules, and, in your project thread, runs the typecheck, the tests and the architecture check (and the eval, if you ask, because it spends), and calls your deployed connector as a stranger would, to see that it refuses anyone who hasn't signed in, and checks that your portal answers. Then Claude reviews the step's submission checklist against your files and gives you leads with quotes. It never fixes your work or grades it. In the step's thread: `Use the work-checker skill to check my step 07 before I commit.` ([how it works](docs/work-checker.md))
-- **practice-questions** asks you a step's or a class's practice questions one at a time, gives the verdict only after you answer, explains why, and answers your questions; it also brings in the book's own lesson quizzes and can write new questions. It can also run step 28's Mock A and Mock B as timed 120-minute sittings with no help until the end (or you sit them on paper), but never the book's sample exam. In the chat tab: `Practice questions for step 7.` ([how it works](docs/practice-questions.md))
+- **practice-questions** asks you a step's or a class's practice questions one at a time, gives the verdict only after you answer, explains why, and answers your questions; it also brings in the book's own lesson quizzes and can write new questions. It can also run step 28's Mock A and Mock B as timed 120-minute sittings with no help until the end (or you sit them on their own pages or on paper), but never the book's sample exam. In the chat tab: `Practice questions for step 7.` ([how it works](docs/practice-questions.md))
 
 Practice questions read the book from its website, so in **Settings → Capabilities**, allow network access for code with `agentfactory.panaversity.org` among the allowed domains (or all domains).
 
@@ -181,37 +202,39 @@ Each step lives in its own numbered folder and starts from a copy of the step be
 
 Start with **Step 00: Are You Ready? Readiness Check**. If you pass its checks, go straight to step 1.
 
-| Step | Directory | Topic | Book | Hours | Instructions |
-| --- | --- | --- | --- | --- | --- |
-| 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Part I skills, a Console workspace with a spending limit, reading a trace. Not graded | | 1–3 | ✅ Ready to build |
-| 1 | [`step-01-agent-loop-by-hand/`](step-01-agent-loop-by-hand/) | The agent loop by hand: call, keep, check, run and return, on the Claude Messages API | Ch 21 | 4–6 | ✅ Ready to build |
-| 2 | [`step-02-stops-failures-and-traces/`](step-02-stops-failures-and-traces/) | Stops, failures and traces: turn, cost and time limits, retry or fix, a span for every call, and what each call costs | Ch 21 | 5–7 | ✅ Ready to build |
-| 3 | [`step-03-connector-as-hands/`](step-03-connector-as-hands/) | The connector as the worker's hands: read-only lookups through your Part I MCP server | Ch 21, 17 | 5–7 | ✅ Ready to build |
-| 4 | [`step-04-agent-sdk/`](step-04-agent-sdk/) | The same worker on the Claude Agent SDK: what it takes over, permissions, and approvals that pause and resume | Ch 22 | 6–8 | ✅ Ready to build |
-| 5 | [`step-05-hosted-worker/`](step-05-hosted-worker/) | A hosted worker on Claude Managed Agents: agent and environment as reviewed files, a budget on every run, a sandbox allow list | Ch 23 | 6–8 | ✅ Ready to build |
-| 6 | [`step-06-identities-and-vaults/`](step-06-identities-and-vaults/) | Three identities and a vault per person: one session, one person, one company, proved by a session matrix | Ch 23 | 6–8 | ✅ Ready to build |
-| 7 | [`step-07-schedules-webhooks-and-loops/`](step-07-schedules-webhooks-and-loops/) | Schedules, webhooks and the outer loop: the morning run, checked events, a refused refresh | Ch 23 | 6–8 | ✅ Ready to build |
-| 8 | [`step-08-golden-sets-and-judges/`](step-08-golden-sets-and-judges/) | Evaluating the worker: a golden set, a judge checked against people, and failures named by cause | Ch 24 | 8–10 | ✅ Ready to build |
-| 9 | [`step-09-prompts-and-structured-output/`](step-09-prompts-and-structured-output/) | Prompts as tested code, and output a program can trust | Ch 25 | 5–7 | ✅ Ready to build |
-| 10 | [`step-10-context-engineering/`](step-10-context-engineering/) | Context engineering: the right facts in view across a long run | Ch 26 | 5–7 | ✅ Ready to build |
-| 11 | [`step-11-workflows-agents-subagents/`](step-11-workflows-agents-subagents/) | Workflows, agents and subagents: a fixed payment run, an agent for the exceptions | Ch 27 | 6–8 | ✅ Ready to build |
-| 12 | [`step-12-action-layer/`](step-12-action-layer/) | The action layer: governed actions with idempotency keys, a ledger and an outbox, approvals as rows, and an append-only case record | Ch 28 | 8–10 | ✅ Ready to build |
-| 13 | [`step-13-guardrails-and-injection/`](step-13-guardrails-and-injection/) | Guardrails and prompt injection: defence in layers, untrusted-text marking, an injection set from supplier documents, and a red team | Ch 28 | 7–9 | ✅ Ready to build |
-| 14 | [`step-14-cost-and-release-planning/`](step-14-cost-and-release-planning/) | Model selection, cost per invoice, a budget per company, and a release that an eval run must pass | Ch 29 | 5–7 | ✅ Ready to build |
-| 15 | [`step-15-files-in/`](step-15-files-in/) | Invoices as files: PDFs and scans stored in R2, read with a confidence per field, duplicates caught by hash | Ch 30 | 6–8 | ✅ Ready to build |
-| 16 | [`step-16-resilience-and-production/`](step-16-resilience-and-production/) | Resilience and the production release: faults on purpose, a fault drill, a runbook, and a canary release | Ch 30 | 7–9 | ✅ Ready to build |
-| 17 | [`step-17-versioned-memory/`](step-17-versioned-memory/) | Memory in four layers: versioned, read-only per run, per company, with a flag tool | Ch 31 | 6–8 | ✅ Ready to build |
-| 18 | [`step-18-dreaming/`](step-18-dreaming/) | Dreaming: a second loop that reads past runs and proposes lessons to a separate store | Ch 31 | 6–8 | ✅ Ready to build |
-| 19 | [`step-19-promotion-protocol/`](step-19-promotion-protocol/) | The promotion protocol: evidence, a policy check, a regression run on a Neon branch, tiers by risk, approval, publish and roll back | Ch 31 | 8–10 | ✅ Ready to build |
-| 20 | [`step-20-always-on-worker/`](step-20-always-on-worker/) | The always-on worker: a job definition, an event inbox, one writer per case, never act twice, and the cost of learning | Ch 31 | 7–9 | ✅ Ready to build |
-| 21 | [`step-21-the-review-desk/`](step-21-the-review-desk/) | The review desk: a sampled review of closed invoices, corrections that feed the dream, and error rates a customer can trust | Ch 31 | 6–8 | ✅ Ready to build |
-| 22 | [`step-22-operate-the-service/`](step-22-operate-the-service/) | Operate the service: service levels from the case record, alerts, pausing a company, incidents and a game day | Ch 30, 31 | 6–8 | ✅ Ready to build |
-| 23 | [`step-23-price-the-outcome/`](step-23-price-the-outcome/) | Price the outcome: metering per invoice closed, per company, in Stripe test mode, with disputes, credits and a weekly client report | From Skills to Income | 6–8 | ✅ Ready to build |
-| 24 | [`step-24-pilot-for-a-new-company/`](step-24-pilot-for-a-new-company/) | A pilot for a new company: onboard it, build its golden set, and report accuracy, cost and margin | All | 6–8 | ✅ Ready to build |
-| 25 | [`step-25-capstone-self-improving-worker/`](step-25-capstone-self-improving-worker/) | Capstone: a self-improving worker for a job you choose, sold as work | All | 20–30 | ✅ Ready to build |
-| 26 | [`step-26-know-the-exam/`](step-26-know-the-exam/) | Know the exam: CCDV-F 1.1's facts and 24 objectives mapped to your forks, your practice scores, and a timed baseline on the book's Connector sample exam | Exam guide, Ch 12 to 30 | 5–7 | ✅ Ready to build |
-| 27 | [`step-27-revise-weak-domains/`](step-27-revise-weak-domains/) | Revise your weak domains: objective by objective, with a drill against the real API for each, your own practice questions and a pace drill | Ch 12 to 30 | 10–14 | ✅ Ready to build |
-| 28 | [`step-28-timed-practice/`](step-28-timed-practice/) | Timed practice and booking: an exam-day plan, Mock A and Mock B (70 questions each), a readiness gate and your booking decision | Ch 12 to 30 | 8–10 | ✅ Ready to build |
+| Step | Directory | Topic | Book | Hours | Instructions | Practice |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Part I skills, a Console workspace with a spending limit, reading a trace. Not graded | | 1–3 | ✅ Ready to build | |
+| 1 | [`step-01-agent-loop-by-hand/`](step-01-agent-loop-by-hand/) | The agent loop by hand: call, keep, check, run and return, on the Claude Messages API | Ch 21 | 4–6 | ✅ Ready to build | [Quiz 1](https://panaversity.github.io/learn-self-improving-workers/practice/step-01.html) |
+| 2 | [`step-02-stops-failures-and-traces/`](step-02-stops-failures-and-traces/) | Stops, failures and traces: turn, cost and time limits, retry or fix, a span for every call, and what each call costs | Ch 21 | 5–7 | ✅ Ready to build | [Quiz 2](https://panaversity.github.io/learn-self-improving-workers/practice/step-02.html) |
+| 3 | [`step-03-connector-as-hands/`](step-03-connector-as-hands/) | The connector as the worker's hands: read-only lookups through your Part I MCP server | Ch 21, 17 | 5–7 | ✅ Ready to build | [Quiz 3](https://panaversity.github.io/learn-self-improving-workers/practice/step-03.html) |
+| 4 | [`step-04-agent-sdk/`](step-04-agent-sdk/) | The same worker on the Claude Agent SDK: what it takes over, permissions, and approvals that pause and resume | Ch 22 | 6–8 | ✅ Ready to build | [Quiz 4](https://panaversity.github.io/learn-self-improving-workers/practice/step-04.html) |
+| 5 | [`step-05-hosted-worker/`](step-05-hosted-worker/) | A hosted worker on Claude Managed Agents: agent and environment as reviewed files, a budget on every run, a sandbox allow list | Ch 23 | 6–8 | ✅ Ready to build | [Quiz 5](https://panaversity.github.io/learn-self-improving-workers/practice/step-05.html) |
+| 6 | [`step-06-identities-and-vaults/`](step-06-identities-and-vaults/) | Three identities and a vault per person: one session, one person, one company, proved by a session matrix | Ch 23 | 6–8 | ✅ Ready to build | [Quiz 6](https://panaversity.github.io/learn-self-improving-workers/practice/step-06.html) |
+| 7 | [`step-07-schedules-webhooks-and-loops/`](step-07-schedules-webhooks-and-loops/) | Schedules, webhooks and the outer loop: the morning run, checked events, a refused refresh | Ch 23 | 6–8 | ✅ Ready to build | [Quiz 7](https://panaversity.github.io/learn-self-improving-workers/practice/step-07.html) |
+| 8 | [`step-08-golden-sets-and-judges/`](step-08-golden-sets-and-judges/) | Evaluating the worker: a golden set, a judge checked against people, and failures named by cause | Ch 24 | 8–10 | ✅ Ready to build | [Quiz 8](https://panaversity.github.io/learn-self-improving-workers/practice/step-08.html) |
+| 9 | [`step-09-prompts-and-structured-output/`](step-09-prompts-and-structured-output/) | Prompts as tested code, and output a program can trust | Ch 25 | 5–7 | ✅ Ready to build | [Quiz 9](https://panaversity.github.io/learn-self-improving-workers/practice/step-09.html) |
+| 10 | [`step-10-context-engineering/`](step-10-context-engineering/) | Context engineering: the right facts in view across a long run | Ch 26 | 5–7 | ✅ Ready to build | [Quiz 10](https://panaversity.github.io/learn-self-improving-workers/practice/step-10.html) |
+| 11 | [`step-11-workflows-agents-subagents/`](step-11-workflows-agents-subagents/) | Workflows, agents and subagents: a fixed payment run, an agent for the exceptions | Ch 27 | 6–8 | ✅ Ready to build | [Quiz 11](https://panaversity.github.io/learn-self-improving-workers/practice/step-11.html) |
+| 12 | [`step-12-action-layer/`](step-12-action-layer/) | The action layer: governed actions with idempotency keys, a ledger and an outbox, approvals as rows, and an append-only case record | Ch 28 | 8–10 | ✅ Ready to build | [Quiz 12](https://panaversity.github.io/learn-self-improving-workers/practice/step-12.html) |
+| 13 | [`step-13-guardrails-and-injection/`](step-13-guardrails-and-injection/) | Guardrails and prompt injection: defence in layers, untrusted-text marking, an injection set from supplier documents, and a red team | Ch 28 | 7–9 | ✅ Ready to build | [Quiz 13](https://panaversity.github.io/learn-self-improving-workers/practice/step-13.html) |
+| 14 | [`step-14-cost-and-release-planning/`](step-14-cost-and-release-planning/) | Model selection, cost per invoice, a budget per company, and a release that an eval run must pass | Ch 29 | 5–7 | ✅ Ready to build | [Quiz 14](https://panaversity.github.io/learn-self-improving-workers/practice/step-14.html) |
+| 15 | [`step-15-files-in/`](step-15-files-in/) | Invoices as files: PDFs and scans stored in R2, read with a confidence per field, duplicates caught by hash | Ch 30 | 6–8 | ✅ Ready to build | [Quiz 15](https://panaversity.github.io/learn-self-improving-workers/practice/step-15.html) |
+| 16 | [`step-16-resilience-and-production/`](step-16-resilience-and-production/) | Resilience and the production release: faults on purpose, a fault drill, a runbook, and a canary release | Ch 30 | 7–9 | ✅ Ready to build | [Quiz 16](https://panaversity.github.io/learn-self-improving-workers/practice/step-16.html) |
+| 17 | [`step-17-versioned-memory/`](step-17-versioned-memory/) | Memory in four layers: versioned, read-only per run, per company, with a flag tool | Ch 31 | 6–8 | ✅ Ready to build | [Quiz 17](https://panaversity.github.io/learn-self-improving-workers/practice/step-17.html) |
+| 18 | [`step-18-dreaming/`](step-18-dreaming/) | Dreaming: a second loop that reads past runs and proposes lessons to a separate store | Ch 31 | 6–8 | ✅ Ready to build | [Quiz 18](https://panaversity.github.io/learn-self-improving-workers/practice/step-18.html) |
+| 19 | [`step-19-promotion-protocol/`](step-19-promotion-protocol/) | The promotion protocol: evidence, a policy check, a regression run on a Neon branch, tiers by risk, approval, publish and roll back | Ch 31 | 8–10 | ✅ Ready to build | [Quiz 19](https://panaversity.github.io/learn-self-improving-workers/practice/step-19.html) |
+| 20 | [`step-20-always-on-worker/`](step-20-always-on-worker/) | The always-on worker: a job definition, an event inbox, one writer per case, never act twice, and the cost of learning | Ch 31 | 7–9 | ✅ Ready to build | [Quiz 20](https://panaversity.github.io/learn-self-improving-workers/practice/step-20.html) |
+| 21 | [`step-21-the-review-desk/`](step-21-the-review-desk/) | The review desk: a sampled review of closed invoices, corrections that feed the dream, and error rates a customer can trust | Ch 31 | 6–8 | ✅ Ready to build | [Quiz 21](https://panaversity.github.io/learn-self-improving-workers/practice/step-21.html) |
+| 22 | [`step-22-operate-the-service/`](step-22-operate-the-service/) | Operate the service: service levels from the case record, alerts, pausing a company, incidents and a game day | Ch 30, 31 | 6–8 | ✅ Ready to build | [Quiz 22](https://panaversity.github.io/learn-self-improving-workers/practice/step-22.html) |
+| 23 | [`step-23-price-the-outcome/`](step-23-price-the-outcome/) | Price the outcome: metering per invoice closed, per company, in Stripe test mode, with disputes, credits and a weekly client report | From Skills to Income | 6–8 | ✅ Ready to build | [Quiz 23](https://panaversity.github.io/learn-self-improving-workers/practice/step-23.html) |
+| 24 | [`step-24-pilot-for-a-new-company/`](step-24-pilot-for-a-new-company/) | A pilot for a new company: onboard it, build its golden set, and report accuracy, cost and margin | All | 6–8 | ✅ Ready to build | [Quiz 24](https://panaversity.github.io/learn-self-improving-workers/practice/step-24.html) |
+| 25 | [`step-25-capstone-self-improving-worker/`](step-25-capstone-self-improving-worker/) | Capstone: a self-improving worker for a job you choose, sold as work | All | 20–30 | ✅ Ready to build | [Quiz 25](https://panaversity.github.io/learn-self-improving-workers/practice/step-25.html) |
+| 26 | [`step-26-know-the-exam/`](step-26-know-the-exam/) | Know the exam: CCDV-F 1.1's facts and 24 objectives mapped to your forks, your practice scores, and a timed baseline on the book's Connector sample exam | Exam guide, Ch 12 to 30 | 5–7 | ✅ Ready to build | |
+| 27 | [`step-27-revise-weak-domains/`](step-27-revise-weak-domains/) | Revise your weak domains: objective by objective, with a drill against the real API for each, your own practice questions and a pace drill | Ch 12 to 30 | 10–14 | ✅ Ready to build | |
+| 28 | [`step-28-timed-practice/`](step-28-timed-practice/) | Timed practice and booking: an exam-day plan, Mock A and Mock B (70 questions each), a readiness gate and your booking decision | Ch 12 to 30 | 8–10 | ✅ Ready to build | |
+
+The **Practice** column opens each step's practice questions on their own page, where a case stays on the screen beside its questions. Answer them after you finish the step. The two mocks, [Mock A](https://panaversity.github.io/learn-self-improving-workers/practice/mock-a.html) and [Mock B](https://panaversity.github.io/learn-self-improving-workers/practice/mock-b.html), wait until step 28.
 
 **How long it takes.** The hours are first estimates for a learner who has finished Part I, including the **Learn first** reading and the practice questions; they haven't yet been measured on a cohort, so record your own in each step's `NOTES.md`. In total, expect about 145 to 195 hours for steps 1 to 24, 20 to 30 for the capstone and 23 to 31 for the exam steps: about 190 to 255 hours, or 13 to 17 weeks at 15 hours a week.
 
@@ -237,7 +260,7 @@ At the end of each building milestone (steps 4, 7, 11, 16, 20 and 25) you record
 2. Read the **Learn first** lessons.
 3. Paste the prompts in order. Let Claude plan before it writes code, and review what it proposes.
 4. Run the step's tests and its eval, and check every item in its submission checklist.
-5. Answer the step's **practice questions** on your own, without AI, then open the answers and record your score, and the domain and book section of each miss, in `NOTES.md`. Or let the [practice-questions skill](docs/practice-questions.md) ask them one at a time: you answer first, then it marks your answer from the key and explains it.
+5. Answer the step's **practice questions** on your own, without AI, on [the step's own page](https://panaversity.github.io/learn-self-improving-workers/practice/) or in its README, then record your score, and the domain and book section of each miss, in `NOTES.md`. Or let the [practice-questions skill](docs/practice-questions.md) ask them one at a time: you answer first, then it marks your answer from the key and explains it.
 6. Check the step with the [work-checker skill](docs/work-checker.md) in its thread, then review the diff, and commit, tag and push it yourself in GitHub Desktop.
 
 ## Official documentation
@@ -314,7 +337,7 @@ Most AI courses teach you to build agents. *The AI Agent Factory* teaches you to
 
 **Going further on track 3, and joining tracks 2 and 3:** bootcamp 5 makes the Academy's worker ambient and free of any one model, bootcamp 6 shows that a worker on Claude runtimes and one on an open stack are mostly the same bricks, and bootcamp 7 takes it into the physical world. You are on track 2.
 
-**Where you came from and where you go next.** You arrive from bootcamp 2, [Build and Sell MCP Apps](https://github.com/panaversity/learn-mcp), and your MCP server carries over. After CCDV-F you have two ways on: bootcamp 4, [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup), to found a company that sells the work AI Workers do, or, after the book's Labs 33 and 34, bootcamp 5, [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), where your AI Worker learns to act on its own and stops depending on one model.
+**Where you came from and where you go next.** You arrive from bootcamp 2, [Build and Sell MCP Apps](https://github.com/panaversity/learn-mcp), and your MCP server carries over. After CCDV-F you have two ways on: bootcamp 4, [The AI-Native Founders Academy](https://github.com/panaversity/learn-ai-native-startup), to found a company that sells the work AI Workers do, or, after the book's Labs 33 and 34, bootcamp 5, [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), where your AI Worker learns to act on its own and stops depending on one model. This bootcamp is stage 3 of 4, AI Worker Engineer, and its last steps begin stage 4, FDE or Founder. See the whole climb in the book's [AI-Native Engineer Roadmap](https://agentfactory.panaversity.org/fde-2027-master-plan/#the-ai-native-engineer-roadmap).
 
 ## License
 
