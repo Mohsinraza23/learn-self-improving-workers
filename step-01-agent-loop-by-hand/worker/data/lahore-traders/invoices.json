@@ -1,0 +1,187 @@
+[
+  {
+    "invoiceNumber": "RPP-2051",
+    "supplierId": "LT-S1",
+    "poNumber": "LT-PO-101",
+    "invoiceDate": "2026-11-08",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PAP-TIS-48", "description": "Tissue box, 48 per carton", "quantity": 40, "unit": "carton", "unitPrice": 4300 }
+    ],
+    "total": 172000
+  },
+  {
+    "invoiceNumber": "PTI-618",
+    "supplierId": "LT-S3",
+    "poNumber": "LT-PO-102",
+    "invoiceDate": "2026-11-10",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "TEA-BLK-10", "description": "Black tea 10 kg", "quantity": 12, "unit": "chest", "unitPrice": 16500 },
+      { "sku": "TEA-GRN-05", "description": "Green tea 5 kg", "quantity": 8, "unit": "chest", "unitPrice": 9400 }
+    ],
+    "total": 273200
+  },
+  {
+    "invoiceNumber": "CSW-9013",
+    "supplierId": "LT-S2",
+    "poNumber": "LT-PO-103",
+    "invoiceDate": "2026-11-11",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SOP-BAR-72", "description": "Bath soap, 72 per carton", "quantity": 30, "unit": "carton", "unitPrice": 6500 }
+    ],
+    "total": 195000
+  },
+  {
+    "invoiceNumber": "GS-3340",
+    "supplierId": "LT-S5",
+    "poNumber": "LT-PO-104",
+    "invoiceDate": "2026-11-13",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "STL-POT-06", "description": "Steel pot set, 6 per case", "quantity": 15, "unit": "case", "unitPrice": 14800 },
+      { "sku": "STL-SPN-99", "description": "Steel spoon, 100 per box", "quantity": 25, "unit": "box", "unitPrice": 3600 }
+    ],
+    "total": 312000
+  },
+  {
+    "invoiceNumber": "SP-0725",
+    "supplierId": "LT-S4",
+    "poNumber": "LT-PO-105",
+    "invoiceDate": "2026-11-16",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PLA-TUB-20", "description": "Storage tub, 20 per pack", "quantity": 24, "unit": "pack", "unitPrice": 7200 }
+    ],
+    "total": 172800
+  },
+  {
+    "invoiceNumber": "RPP-2078",
+    "supplierId": "LT-S1",
+    "poNumber": "LT-PO-106",
+    "invoiceDate": "2026-11-18",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PAP-ROL-24", "description": "Kitchen roll, 24 per carton", "quantity": 60, "unit": "carton", "unitPrice": 3100 },
+      { "sku": "PAP-TIS-48", "description": "Tissue box, 48 per carton", "quantity": 20, "unit": "carton", "unitPrice": 4300 }
+    ],
+    "total": 272000
+  },
+  {
+    "invoiceNumber": "CSW-9046",
+    "supplierId": "LT-S2",
+    "poNumber": "LT-PO-107",
+    "invoiceDate": "2026-11-20",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SOP-DET-12", "description": "Detergent 1 kg, 12 per carton", "quantity": 50, "unit": "carton", "unitPrice": 4800 },
+      { "sku": "SOP-BAR-72", "description": "Bath soap, 72 per carton", "quantity": 20, "unit": "carton", "unitPrice": 6500 }
+    ],
+    "total": 370000
+  },
+  {
+    "invoiceNumber": "PTI-640",
+    "supplierId": "LT-S3",
+    "poNumber": "LT-PO-108",
+    "invoiceDate": "2026-11-23",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "TEA-BLK-10", "description": "Black tea 10 kg", "quantity": 10, "unit": "chest", "unitPrice": 16500 }
+    ],
+    "total": 165000
+  },
+  {
+    "invoiceNumber": "SP-0752",
+    "supplierId": "LT-S4",
+    "poNumber": "LT-PO-105",
+    "invoiceDate": "2026-11-25",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PLA-TUB-20", "description": "Storage tub, 20 per pack", "quantity": 24, "unit": "pack", "unitPrice": 7200 }
+    ],
+    "total": 172800
+  },
+  {
+    "invoiceNumber": "GS-3371",
+    "supplierId": "LT-S5",
+    "poNumber": "LT-PO-109",
+    "invoiceDate": "2026-11-25",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "STL-SPN-99", "description": "Steel spoon, 100 per box", "quantity": 40, "unit": "box", "unitPrice": 3600 }
+    ],
+    "total": 144000
+  },
+  {
+    "memoRef": "GS/RET/08",
+    "supplierId": "LT-S5",
+    "receivedDate": "2026-11-25",
+    "status": "open",
+    "subject": "Goods return memo",
+    "yourBillNo": "GS-3340",
+    "details": [
+      { "item": "Steel pot set", "returned": "2 cases", "reason": "dented lids", "rate": "14,800" }
+    ],
+    "balanceInYourFavour": "29,600 PKR"
+  },
+  {
+    "invoiceNumber": "SP-0761",
+    "supplierId": "LT-S4",
+    "poNumber": "LT-PO-110",
+    "invoiceDate": "2026-11-30",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PLA-JAR-36", "description": "Kitchen jar, 36 per pack", "quantity": 30, "unit": "pack", "unitPrice": 5850 },
+      { "sku": "PLA-TUB-20", "description": "Storage tub, 20 per pack", "quantity": 10, "unit": "pack", "unitPrice": 7200 }
+    ],
+    "total": 247500
+  },
+  {
+    "invoiceNumber": "RPP-2115",
+    "supplierId": "LT-S1",
+    "poNumber": "LT-PO-111",
+    "invoiceDate": "2026-12-03",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PAP-TIS-48", "description": "Tissue box, 48 per carton", "quantity": 35, "unit": "carton", "unitPrice": 4300 }
+    ],
+    "total": 150500
+  },
+  {
+    "invoiceNumber": "CSW-9088",
+    "supplierId": "LT-S2",
+    "poNumber": "LT-PO-112",
+    "invoiceDate": "2026-12-08",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SOP-DET-12", "description": "Detergent 1 kg, 12 per carton", "quantity": 45, "unit": "carton", "unitPrice": 4800 }
+    ],
+    "total": 216000
+  },
+  {
+    "invoiceNumber": "PTI-677",
+    "supplierId": "LT-S3",
+    "poNumber": "LT-PO-113",
+    "invoiceDate": "2026-12-14",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "TEA-GRN-05", "description": "Green tea 5 kg", "quantity": 14, "unit": "chest", "unitPrice": 9400 }
+    ],
+    "total": 131600
+  }
+]

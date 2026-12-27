@@ -1,0 +1,111 @@
+[
+  {
+    "receiptNumber": "LT-GRN-201",
+    "poNumber": "LT-PO-101",
+    "receivedDate": "2026-11-07",
+    "lines": [
+      { "sku": "PAP-TIS-48", "quantityReceived": 40, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-202",
+    "poNumber": "LT-PO-102",
+    "receivedDate": "2026-11-09",
+    "lines": [
+      { "sku": "TEA-BLK-10", "quantityReceived": 12, "unit": "chest" },
+      { "sku": "TEA-GRN-05", "quantityReceived": 8, "unit": "chest" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-203",
+    "poNumber": "LT-PO-103",
+    "receivedDate": "2026-11-10",
+    "lines": [
+      { "sku": "SOP-BAR-72", "quantityReceived": 30, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-204",
+    "poNumber": "LT-PO-104",
+    "receivedDate": "2026-11-12",
+    "lines": [
+      { "sku": "STL-POT-06", "quantityReceived": 15, "unit": "case" },
+      { "sku": "STL-SPN-99", "quantityReceived": 25, "unit": "box" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-205",
+    "poNumber": "LT-PO-105",
+    "receivedDate": "2026-11-15",
+    "lines": [
+      { "sku": "PLA-TUB-20", "quantityReceived": 24, "unit": "pack" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-206",
+    "poNumber": "LT-PO-106",
+    "receivedDate": "2026-11-17",
+    "lines": [
+      { "sku": "PAP-ROL-24", "quantityReceived": 60, "unit": "carton" },
+      { "sku": "PAP-TIS-48", "quantityReceived": 20, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-207",
+    "poNumber": "LT-PO-107",
+    "receivedDate": "2026-11-19",
+    "lines": [
+      { "sku": "SOP-DET-12", "quantityReceived": 38, "unit": "carton" },
+      { "sku": "SOP-BAR-72", "quantityReceived": 20, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-208",
+    "poNumber": "LT-PO-108",
+    "receivedDate": "2026-11-22",
+    "lines": [
+      { "sku": "TEA-BLK-10", "quantityReceived": 10, "unit": "chest" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-209",
+    "poNumber": "LT-PO-109",
+    "receivedDate": "2026-11-24",
+    "lines": [
+      { "sku": "STL-SPN-99", "quantityReceived": 40, "unit": "box" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-210",
+    "poNumber": "LT-PO-110",
+    "receivedDate": "2026-11-29",
+    "lines": [
+      { "sku": "PLA-JAR-36", "quantityReceived": 30, "unit": "pack" },
+      { "sku": "PLA-TUB-20", "quantityReceived": 10, "unit": "pack" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-211",
+    "poNumber": "LT-PO-111",
+    "receivedDate": "2026-12-02",
+    "lines": [
+      { "sku": "PAP-TIS-48", "quantityReceived": 35, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-212",
+    "poNumber": "LT-PO-112",
+    "receivedDate": "2026-12-07",
+    "lines": [
+      { "sku": "SOP-DET-12", "quantityReceived": 45, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "LT-GRN-213",
+    "poNumber": "LT-PO-113",
+    "receivedDate": "2026-12-13",
+    "lines": [
+      { "sku": "TEA-GRN-05", "quantityReceived": 14, "unit": "chest" }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "supplierId": "LT-S1", "name": "Ravi Paper Products", "city": "Lahore", "paymentTermsDays": 30 },
+  { "supplierId": "LT-S2", "name": "Chenab Soap Works", "city": "Faisalabad", "paymentTermsDays": 30 },
+  { "supplierId": "LT-S3", "name": "Punjab Tea Importers", "city": "Lahore", "paymentTermsDays": 15 },
+  { "supplierId": "LT-S4", "name": "Sialkot Plastics", "city": "Sialkot", "paymentTermsDays": 45 },
+  { "supplierId": "LT-S5", "name": "Gujranwala Steelware", "city": "Gujranwala", "paymentTermsDays": 30 }
+]

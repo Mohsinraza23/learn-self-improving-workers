@@ -1,0 +1,111 @@
+[
+  {
+    "receiptNumber": "KF-GRN-201",
+    "poNumber": "KF-PO-101",
+    "receivedDate": "2026-11-07",
+    "lines": [
+      { "sku": "RICE-BAS-25", "quantityReceived": 60, "unit": "bag" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-202",
+    "poNumber": "KF-PO-102",
+    "receivedDate": "2026-11-08",
+    "lines": [
+      { "sku": "OIL-SUN-16", "quantityReceived": 40, "unit": "tin" },
+      { "sku": "OIL-CAN-16", "quantityReceived": 30, "unit": "tin" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-203",
+    "poNumber": "KF-PO-103",
+    "receivedDate": "2026-11-09",
+    "lines": [
+      { "sku": "PKG-CTN-M", "quantityReceived": 50, "unit": "bundle" },
+      { "sku": "PKG-BAG-1", "quantityReceived": 80, "unit": "bundle" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-204",
+    "poNumber": "KF-PO-104",
+    "receivedDate": "2026-11-11",
+    "lines": [
+      { "sku": "SPC-CHI-10", "quantityReceived": 20, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-205",
+    "poNumber": "KF-PO-105",
+    "receivedDate": "2026-11-14",
+    "lines": [
+      { "sku": "PUL-CHA-20", "quantityReceived": 45, "unit": "bag" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-206",
+    "poNumber": "KF-PO-106",
+    "receivedDate": "2026-11-16",
+    "lines": [
+      { "sku": "OIL-SUN-16", "quantityReceived": 50, "unit": "tin" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-207",
+    "poNumber": "KF-PO-107",
+    "receivedDate": "2026-11-18",
+    "lines": [
+      { "sku": "RICE-IRR-25", "quantityReceived": 100, "unit": "bag" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-208",
+    "poNumber": "KF-PO-108",
+    "receivedDate": "2026-11-21",
+    "lines": [
+      { "sku": "SPC-TUR-10", "quantityReceived": 25, "unit": "carton" },
+      { "sku": "SPC-CHI-10", "quantityReceived": 15, "unit": "carton" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-209",
+    "poNumber": "KF-PO-109",
+    "receivedDate": "2026-11-23",
+    "lines": [
+      { "sku": "PUL-MAS-20", "quantityReceived": 62, "unit": "bag" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-210",
+    "poNumber": "KF-PO-110",
+    "receivedDate": "2026-11-28",
+    "lines": [
+      { "sku": "PKG-BAG-1", "quantityReceived": 120, "unit": "bundle" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-211",
+    "poNumber": "KF-PO-111",
+    "receivedDate": "2026-12-01",
+    "lines": [
+      { "sku": "RICE-BAS-25", "quantityReceived": 40, "unit": "bag" },
+      { "sku": "RICE-IRR-25", "quantityReceived": 60, "unit": "bag" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-212",
+    "poNumber": "KF-PO-112",
+    "receivedDate": "2026-12-06",
+    "lines": [
+      { "sku": "OIL-CAN-16", "quantityReceived": 35, "unit": "tin" }
+    ]
+  },
+  {
+    "receiptNumber": "KF-GRN-213",
+    "poNumber": "KF-PO-113",
+    "receivedDate": "2026-12-12",
+    "lines": [
+      { "sku": "PUL-CHA-20", "quantityReceived": 30, "unit": "bag" },
+      { "sku": "PUL-MAS-20", "quantityReceived": 30, "unit": "bag" }
+    ]
+  }
+]
