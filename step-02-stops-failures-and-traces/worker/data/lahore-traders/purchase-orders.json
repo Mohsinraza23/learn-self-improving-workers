@@ -1,0 +1,137 @@
+[
+  {
+    "poNumber": "LT-PO-101",
+    "supplierId": "LT-S1",
+    "orderDate": "2026-11-02",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PAP-TIS-48", "description": "Tissue box, 48 per carton", "quantity": 40, "unit": "carton", "unitPrice": 4300 }
+    ],
+    "total": 172000
+  },
+  {
+    "poNumber": "LT-PO-102",
+    "supplierId": "LT-S3",
+    "orderDate": "2026-11-04",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "TEA-BLK-10", "description": "Black tea 10 kg", "quantity": 12, "unit": "chest", "unitPrice": 16500 },
+      { "sku": "TEA-GRN-05", "description": "Green tea 5 kg", "quantity": 8, "unit": "chest", "unitPrice": 9400 }
+    ],
+    "total": 273200
+  },
+  {
+    "poNumber": "LT-PO-103",
+    "supplierId": "LT-S2",
+    "orderDate": "2026-11-05",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SOP-BAR-72", "description": "Bath soap, 72 per carton", "quantity": 30, "unit": "carton", "unitPrice": 6500 }
+    ],
+    "total": 195000
+  },
+  {
+    "poNumber": "LT-PO-104",
+    "supplierId": "LT-S5",
+    "orderDate": "2026-11-07",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "STL-POT-06", "description": "Steel pot set, 6 per case", "quantity": 15, "unit": "case", "unitPrice": 14800 },
+      { "sku": "STL-SPN-99", "description": "Steel spoon, 100 per box", "quantity": 25, "unit": "box", "unitPrice": 3600 }
+    ],
+    "total": 312000
+  },
+  {
+    "poNumber": "LT-PO-105",
+    "supplierId": "LT-S4",
+    "orderDate": "2026-11-10",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PLA-TUB-20", "description": "Storage tub, 20 per pack", "quantity": 24, "unit": "pack", "unitPrice": 7200 }
+    ],
+    "total": 172800
+  },
+  {
+    "poNumber": "LT-PO-106",
+    "supplierId": "LT-S1",
+    "orderDate": "2026-11-12",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PAP-ROL-24", "description": "Kitchen roll, 24 per carton", "quantity": 60, "unit": "carton", "unitPrice": 3100 },
+      { "sku": "PAP-TIS-48", "description": "Tissue box, 48 per carton", "quantity": 20, "unit": "carton", "unitPrice": 4300 }
+    ],
+    "total": 272000
+  },
+  {
+    "poNumber": "LT-PO-107",
+    "supplierId": "LT-S2",
+    "orderDate": "2026-11-14",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SOP-DET-12", "description": "Detergent 1 kg, 12 per carton", "quantity": 50, "unit": "carton", "unitPrice": 4800 },
+      { "sku": "SOP-BAR-72", "description": "Bath soap, 72 per carton", "quantity": 20, "unit": "carton", "unitPrice": 6500 }
+    ],
+    "total": 370000
+  },
+  {
+    "poNumber": "LT-PO-108",
+    "supplierId": "LT-S3",
+    "orderDate": "2026-11-17",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "TEA-BLK-10", "description": "Black tea 10 kg", "quantity": 10, "unit": "chest", "unitPrice": 16500 }
+    ],
+    "total": 165000
+  },
+  {
+    "poNumber": "LT-PO-109",
+    "supplierId": "LT-S5",
+    "orderDate": "2026-11-19",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "STL-SPN-99", "description": "Steel spoon, 100 per box", "quantity": 40, "unit": "box", "unitPrice": 3600 }
+    ],
+    "total": 144000
+  },
+  {
+    "poNumber": "LT-PO-110",
+    "supplierId": "LT-S4",
+    "orderDate": "2026-11-24",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PLA-JAR-36", "description": "Kitchen jar, 36 per pack", "quantity": 30, "unit": "pack", "unitPrice": 5400 },
+      { "sku": "PLA-TUB-20", "description": "Storage tub, 20 per pack", "quantity": 10, "unit": "pack", "unitPrice": 7200 }
+    ],
+    "total": 234000
+  },
+  {
+    "poNumber": "LT-PO-111",
+    "supplierId": "LT-S1",
+    "orderDate": "2026-11-27",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PAP-TIS-48", "description": "Tissue box, 48 per carton", "quantity": 35, "unit": "carton", "unitPrice": 4300 }
+    ],
+    "total": 150500
+  },
+  {
+    "poNumber": "LT-PO-112",
+    "supplierId": "LT-S2",
+    "orderDate": "2026-12-02",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SOP-DET-12", "description": "Detergent 1 kg, 12 per carton", "quantity": 45, "unit": "carton", "unitPrice": 4800 }
+    ],
+    "total": 216000
+  },
+  {
+    "poNumber": "LT-PO-113",
+    "supplierId": "LT-S3",
+    "orderDate": "2026-12-08",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "TEA-GRN-05", "description": "Green tea 5 kg", "quantity": 14, "unit": "chest", "unitPrice": 9400 }
+    ],
+    "total": 131600
+  }
+]

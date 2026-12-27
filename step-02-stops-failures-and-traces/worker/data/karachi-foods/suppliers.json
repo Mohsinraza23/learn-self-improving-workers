@@ -1,0 +1,7 @@
+[
+  { "supplierId": "KF-S1", "name": "Indus Rice Mills", "city": "Larkana", "paymentTermsDays": 30 },
+  { "supplierId": "KF-S2", "name": "Mehran Edible Oils", "city": "Karachi", "paymentTermsDays": 15 },
+  { "supplierId": "KF-S3", "name": "Sindh Spice Traders", "city": "Hyderabad", "paymentTermsDays": 30 },
+  { "supplierId": "KF-S4", "name": "Clifton Packaging", "city": "Karachi", "paymentTermsDays": 45 },
+  { "supplierId": "KF-S5", "name": "Thar Pulses Company", "city": "Mirpur Khas", "paymentTermsDays": 30 }
+]

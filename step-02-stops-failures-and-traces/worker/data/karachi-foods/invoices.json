@@ -1,0 +1,186 @@
+[
+  {
+    "invoiceNumber": "IRM-4401",
+    "supplierId": "KF-S1",
+    "poNumber": "KF-PO-101",
+    "invoiceDate": "2026-11-08",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "RICE-BAS-25", "description": "Basmati rice 25 kg", "quantity": 60, "unit": "bag", "unitPrice": 8200 }
+    ],
+    "total": 492000
+  },
+  {
+    "invoiceNumber": "MEO/26/811",
+    "supplierId": "KF-S2",
+    "poNumber": "KF-PO-102",
+    "invoiceDate": "2026-11-09",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "OIL-SUN-16", "description": "Sunflower oil 16 L", "quantity": 40, "unit": "tin", "unitPrice": 8900 },
+      { "sku": "OIL-CAN-16", "description": "Canola oil 16 L", "quantity": 30, "unit": "tin", "unitPrice": 8600 }
+    ],
+    "total": 614000
+  },
+  {
+    "invoiceNumber": "CP-7702",
+    "supplierId": "KF-S4",
+    "poNumber": "KF-PO-103",
+    "invoiceDate": "2026-11-10",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PKG-CTN-M", "description": "Printed carton, medium", "quantity": 50, "unit": "bundle", "unitPrice": 1450 },
+      { "sku": "PKG-BAG-1", "description": "Printed pouch 1 kg", "quantity": 80, "unit": "bundle", "unitPrice": 980 }
+    ],
+    "total": 150900
+  },
+  {
+    "invoiceNumber": "SST-1190",
+    "supplierId": "KF-S3",
+    "poNumber": "KF-PO-104",
+    "invoiceDate": "2026-11-12",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SPC-CHI-10", "description": "Red chilli powder 10 kg", "quantity": 20, "unit": "carton", "unitPrice": 7400 }
+    ],
+    "total": 148000
+  },
+  {
+    "invoiceNumber": "TPC-0356",
+    "supplierId": "KF-S5",
+    "poNumber": "KF-PO-105",
+    "invoiceDate": "2026-11-15",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PUL-CHA-20", "description": "Chana dal 20 kg", "quantity": 45, "unit": "bag", "unitPrice": 5600 }
+    ],
+    "total": 252000
+  },
+  {
+    "invoiceNumber": "MEO/26/829",
+    "supplierId": "KF-S2",
+    "poNumber": "KF-PO-106",
+    "invoiceDate": "2026-11-17",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "OIL-SUN-16", "description": "Sunflower oil 16 L", "quantity": 50, "unit": "tin", "unitPrice": 9350 }
+    ],
+    "total": 467500
+  },
+  {
+    "invoiceNumber": "IRM-4427",
+    "supplierId": "KF-S1",
+    "poNumber": "KF-PO-107",
+    "invoiceDate": "2026-11-19",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "RICE-IRR-25", "description": "IRRI-6 rice 25 kg", "quantity": 100, "unit": "bag", "unitPrice": 4600 }
+    ],
+    "total": 460000
+  },
+  {
+    "slipNumber": "CP-ADJ-19",
+    "supplierId": "KF-S4",
+    "receivedDate": "2026-11-20",
+    "status": "open",
+    "heading": "ADJUSTMENT SLIP",
+    "againstBill": "CP-7702",
+    "remarks": "6 bundles medium carton came back wet. Kindly less from next payment.",
+    "amount": "Rs 8,700/-"
+  },
+  {
+    "invoiceNumber": "SST-1204",
+    "supplierId": "KF-S3",
+    "poNumber": "KF-PO-108",
+    "invoiceDate": "2026-11-22",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SPC-TUR-10", "description": "Turmeric powder 10 kg", "quantity": 25, "unit": "carton", "unitPrice": 5200 },
+      { "sku": "SPC-CHI-10", "description": "Red chilli powder 10 kg", "quantity": 15, "unit": "carton", "unitPrice": 7400 }
+    ],
+    "total": 241000
+  },
+  {
+    "invoiceNumber": "TPC-0371",
+    "supplierId": "KF-S5",
+    "poNumber": "KF-PO-109",
+    "invoiceDate": "2026-11-24",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PUL-MAS-20", "description": "Masoor dal 20 kg", "quantity": 80, "unit": "bag", "unitPrice": 5900 }
+    ],
+    "total": 472000
+  },
+  {
+    "invoiceNumber": "CP-7745",
+    "supplierId": "KF-S4",
+    "poNumber": "KF-PO-110",
+    "invoiceDate": "2026-11-29",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PKG-BAG-1", "description": "Printed pouch 1 kg", "quantity": 120, "unit": "bundle", "unitPrice": 980 }
+    ],
+    "total": 117600
+  },
+  {
+    "invoiceNumber": "SST-1231",
+    "supplierId": "KF-S3",
+    "poNumber": "KF-PO-108",
+    "invoiceDate": "2026-12-01",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "SPC-TUR-10", "description": "Turmeric powder 10 kg", "quantity": 25, "unit": "carton", "unitPrice": 5200 },
+      { "sku": "SPC-CHI-10", "description": "Red chilli powder 10 kg", "quantity": 15, "unit": "carton", "unitPrice": 7400 }
+    ],
+    "total": 241000
+  },
+  {
+    "invoiceNumber": "IRM-4460",
+    "supplierId": "KF-S1",
+    "poNumber": "KF-PO-111",
+    "invoiceDate": "2026-12-02",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "RICE-BAS-25", "description": "Basmati rice 25 kg", "quantity": 40, "unit": "bag", "unitPrice": 8200 },
+      { "sku": "RICE-IRR-25", "description": "IRRI-6 rice 25 kg", "quantity": 60, "unit": "bag", "unitPrice": 4600 }
+    ],
+    "total": 604000
+  },
+  {
+    "invoiceNumber": "MEO/26/877",
+    "supplierId": "KF-S2",
+    "poNumber": "KF-PO-112",
+    "invoiceDate": "2026-12-07",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "OIL-CAN-16", "description": "Canola oil 16 L", "quantity": 35, "unit": "tin", "unitPrice": 8600 }
+    ],
+    "total": 301000
+  },
+  {
+    "invoiceNumber": "TPC-0398",
+    "supplierId": "KF-S5",
+    "poNumber": "KF-PO-113",
+    "invoiceDate": "2026-12-13",
+    "status": "open",
+    "currency": "PKR",
+    "lines": [
+      { "sku": "PUL-CHA-20", "description": "Chana dal 20 kg", "quantity": 30, "unit": "bag", "unitPrice": 5600 },
+      { "sku": "PUL-MAS-20", "description": "Masoor dal 20 kg", "quantity": 30, "unit": "bag", "unitPrice": 5900 }
+    ],
+    "total": 345000
+  }
+]
