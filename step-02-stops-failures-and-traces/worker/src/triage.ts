@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { writeFileSync } from "node:fs";
+import { relative } from "node:path";
 import { parseArgs } from "node:util";
 import { systemClock, type Clock, type StopReason } from "./budget.ts";
 import { createClient } from "./client.ts";
@@ -8,10 +9,12 @@ import { COMPANIES, loadCompany, type Company, type ReadFile } from "./data.ts";
 import { documentNumber, fingerprint } from "./documents.ts";
 import { runLoop } from "./loop.ts";
 import { MATCH_RULE } from "./match-rule.ts";
-import { pricesFor } from "./prices.ts";
+import { pricesFor, promptTokens, uncachedCostOf } from "./prices.ts";
 import type { ModelClient } from "./retry.ts";
+import { runRecord } from "./run-record.ts";
 import { CompanyStore } from "./store.ts";
 import { createTools } from "./tools.ts";
+import { inSpan, RunTrace, type Scope } from "./tracing.ts";
 import { parseVerdicts, type Verdict } from "./verdicts.ts";
 
 const SYSTEM = `You check one company's open supplier invoices for its accounts payable team.
@@ -36,6 +39,7 @@ export interface TriageOptions {
   readFile?: ReadFile;
   clock?: Clock;
   stateFolder?: string;
+  tracesFolder?: string;
   /** Smaller than the usual batch, after a reply was cut off. */
   batchSize?: number;
   /** An earlier run to carry on with: only the documents it left unchecked are sent to the model. */
@@ -51,11 +55,54 @@ export interface RunReport {
   /** Each document without a verdict, and why. A person has to look at these. */
   unchecked: Map<string, string>;
   usd: number;
+  /** The same tokens at the price without caching. */
+  uncachedUsd: number;
+  /** Attempts that got no answer, so usd may be too low. */
+  costUnknown: number;
+  usage: { prompt: number; cacheRead: number; cacheWrite: number; output: number };
+  turns: number;
+  ms: number;
+  /** How often the model called each tool. */
+  toolCalls: Map<string, number>;
   requestIds: string[];
 }
 
-/** Checks one company's open documents, batch by batch, saving each finished batch's verdicts. */
+/** Checks one company's open documents and saves the run's trace, also when the run fails. */
 export async function triage(company: Company, options: TriageOptions): Promise<RunReport> {
+  const { print = console.log, clock = systemClock, tracesFolder, resume } = options;
+  const runId = resume ?? `${clock.date().toISOString().slice(0, 19).replace(/[-:]/g, "")}-${randomUUID().slice(0, 8)}`;
+  const runTrace = new RunTrace();
+  const attributes = {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "ap-triage",
+    "stockroom.company": company,
+    "stockroom.run_id": runId,
+    "stockroom.trigger": resume === undefined ? "command line" : "command line, restarted",
+  };
+  try {
+    return await inSpan(runTrace.scope, "invoke_agent ap-triage", { attributes }, async (span, inside) => {
+      const report = await checkDocuments(company, options, runId, inside);
+      span.setAttributes({
+        "stockroom.stop_reason": report.reason,
+        "stockroom.cost_usd": report.usd,
+        "stockroom.documents.checked": report.verdicts.size,
+        "stockroom.documents.not_checked": report.unchecked.size,
+      });
+      return report;
+    });
+  } finally {
+    // A trace that can't be saved must not lose the verdicts, which are paid for.
+    try {
+      const file = await runTrace.save(company, runId, tracesFolder);
+      print(`  trace: ${relative(process.cwd(), file).replaceAll("\\", "/")}`);
+    } catch (error) {
+      print(`  The trace could not be saved: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+}
+
+/** Works batch by batch, saving each finished batch's verdicts. */
+async function checkDocuments(company: Company, options: TriageOptions, runId: string, scope: Scope): Promise<RunReport> {
   const { client, print = console.log, readFile, clock = systemClock, stateFolder, batchSize = config.batchSize, resume } = options;
   if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > config.batchSize) {
     throw new Error(`A batch holds 1 to ${config.batchSize} documents.`);
@@ -64,11 +111,15 @@ export async function triage(company: Company, options: TriageOptions): Promise<
 
   const data = loadCompany(company, readFile);
   const store = new CompanyStore(company, clock, stateFolder);
-  const runId = resume ?? `${clock.date().toISOString().slice(0, 19).replace(/[-:]/g, "")}-${randomUUID().slice(0, 8)}`;
   const verdicts = new Map<string, Verdict>();
   const unchecked = new Map<string, string>();
   const requestIds: string[] = [];
+  const usage = { prompt: 0, cacheRead: 0, cacheWrite: 0, output: 0 };
+  const toolCalls = new Map<string, number>();
   let usd = 0;
+  let uncachedUsd = 0;
+  let turns = 0;
+  let ms = 0;
   let costUnknown = 0;
   let stopped: { reason: StopReason; detail: string } | undefined;
   let cutOff = false;
@@ -115,42 +166,62 @@ export async function triage(company: Company, options: TriageOptions): Promise<
 
     print(`\n${name}: ${batch.length} documents`);
     const inBatch = new Set(batch.map((d) => d.document));
-    const result = await runLoop({
-      client,
-      clock,
-      system: SYSTEM,
-      prompt: "Triage all of the listed supplier documents.",
-      tools: createTools({
-        ...data,
-        openDocuments: batch.map((d) => d.document),
-        openInvoices: data.openInvoices.filter((i) => inBatch.has(i)),
-      }),
-      onReply: (turn, reply, cost) => {
-        // Saved at once, so a crash later in the batch can't hide what was spent.
-        store.recordSpending(runId, reply._request_id ?? null, cost);
-        print(`\nTurn ${turn}  request ${reply._request_id ?? "unknown"}`);
-        print(
-          `  stop reason: ${reply.stop_reason}, tokens: ${reply.usage.input_tokens} in, ` +
-            `${reply.usage.output_tokens} out, cost: $${cost.toFixed(5)}`,
-        );
-        const calls = new Map<string, string[]>();
-        for (const block of reply.content) {
-          if (block.type !== "tool_use") continue;
-          const input = Object.values(block.input as Record<string, unknown>).join(" ");
-          calls.set(block.name, [...(calls.get(block.name) ?? []), input]);
-        }
-        for (const [tool, inputs] of calls) print(`  ${tool} x${inputs.length} ${inputs.join(" ")}`.trimEnd());
-      },
-      onResults: (results) => {
-        print(`  sent back ${results.length} results, ${results.filter((r) => r.is_error).length} errors`);
-      },
-      onFailedAttempt: ({ requestId, error, waitMs }) => {
-        const next = waitMs === null ? "not trying again" : `trying again in ${(waitMs / 1000).toFixed(1)} s`;
-        print(`\nFailed attempt  request ${requestId ?? "unknown"}\n  ${error}\n  ${next}`);
-      },
+    const attributes = { "stockroom.batch.number": index + 1, "stockroom.batch.documents": batch.length };
+    const result = await inSpan(scope, "triage batch", { attributes }, async (span, inside) => {
+      const result = await runLoop({
+        client,
+        clock,
+        scope: inside,
+        system: SYSTEM,
+        prompt: "Triage all of the listed supplier documents.",
+        tools: createTools({
+          ...data,
+          openDocuments: batch.map((d) => d.document),
+          openInvoices: data.openInvoices.filter((i) => inBatch.has(i)),
+        }),
+        onReply: (turn, reply, cost) => {
+          // Saved at once, so a crash later in the batch can't hide what was spent.
+          store.recordSpending(runId, reply._request_id ?? null, cost);
+          const prompt = promptTokens(reply.usage);
+          const cacheRead = reply.usage.cache_read_input_tokens ?? 0;
+          const cacheWrite = reply.usage.cache_creation_input_tokens ?? 0;
+          usage.prompt += prompt;
+          usage.cacheRead += cacheRead;
+          usage.cacheWrite += cacheWrite;
+          usage.output += reply.usage.output_tokens;
+          uncachedUsd += uncachedCostOf(config.model, reply.usage);
+
+          print(`\nTurn ${turn}  request ${reply._request_id ?? "unknown"}`);
+          print(`  stop reason: ${reply.stop_reason}, cost: $${cost.toFixed(5)}`);
+          print(`  tokens: ${prompt} in (cache: ${cacheRead} read, ${cacheWrite} written), ${reply.usage.output_tokens} out`);
+          const calls = new Map<string, string[]>();
+          for (const block of reply.content) {
+            if (block.type !== "tool_use") continue;
+            const input = Object.values(block.input as Record<string, unknown>).join(" ");
+            calls.set(block.name, [...(calls.get(block.name) ?? []), input]);
+            toolCalls.set(block.name, (toolCalls.get(block.name) ?? 0) + 1);
+          }
+          for (const [tool, inputs] of calls) print(`  ${tool} x${inputs.length} ${inputs.join(" ")}`.trimEnd());
+        },
+        onResults: (results) => {
+          print(`  sent back ${results.length} results, ${results.filter((r) => r.is_error).length} errors`);
+        },
+        onFailedAttempt: ({ requestId, error, waitMs }) => {
+          const next = waitMs === null ? "not trying again" : `trying again in ${(waitMs / 1000).toFixed(1)} s`;
+          print(`\nFailed attempt  request ${requestId ?? "unknown"}\n  ${error}\n  ${next}`);
+        },
+      });
+      span.setAttributes({
+        "stockroom.stop_reason": result.reason,
+        "stockroom.cost_usd": result.usd,
+        "stockroom.turns": result.turns,
+      });
+      return result;
     });
 
     usd += result.usd;
+    turns += result.turns;
+    ms += result.ms;
     costUnknown += result.costUnknown;
     cutOff ||= result.cutOff;
     requestIds.push(...result.requestIds);
@@ -189,12 +260,14 @@ export async function triage(company: Company, options: TriageOptions): Promise<
 
   print(`\nRun ${runId} ended: ${reason} (${detail})`);
   print(`  ${verdicts.size} checked, ${unchecked.size} not checked`);
-  print(`  cost: $${usd.toFixed(4)}${costUnknown ? `, or more: ${costUnknown} attempts got no answer, so their cost is unknown` : ""}`);
+  print(`  tokens: ${usage.prompt} in (cache: ${usage.cacheRead} read, ${usage.cacheWrite} written), ${usage.output} out`);
+  print(`  cost: $${usd.toFixed(5)}${costUnknown ? `, or more: ${costUnknown} attempts got no answer, so their cost is unknown` : ""}`);
+  print(`  the same tokens without caching: $${uncachedUsd.toFixed(5)}`);
   print(`  spent today: $${store.spentToday().toFixed(4)} of $${config.dailyCapUsd.toFixed(2)}`);
   print(`  request ids: ${requestIds.join(" ") || "none"}`);
   if (cutOff) print(`  A reply was cut off, so use a smaller batch: add --batch-size ${Math.max(1, Math.floor(batchSize / 2))}`);
   if (unchecked.size > 0) print(`  To check only the rest: npm run triage -- --company ${company} --resume ${runId}`);
-  return { runId, reason, detail, verdicts, unchecked, usd, requestIds };
+  return { runId, reason, detail, verdicts, unchecked, usd, uncachedUsd, costUnknown, usage, turns, ms, toolCalls, requestIds };
 }
 
 if (import.meta.main) {
@@ -223,11 +296,7 @@ if (import.meta.main) {
     if (report.unchecked.size > 0) process.exitCode = 1;
     if (values.save) {
       const command = ["npm run triage --", ...process.argv.slice(2)].join(" ");
-      writeFileSync(
-        values.save,
-        `# Run: ${company}\n\nOne real run on the Claude Messages API, started ${started}.\n\n` +
-          `Command: \`${command}\`\n\n\`\`\`text\n${lines.join("\n")}\n\`\`\`\n`,
-      );
+      writeFileSync(values.save, runRecord(company, report, { command, started, printed: lines.join("\n") }));
     }
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);

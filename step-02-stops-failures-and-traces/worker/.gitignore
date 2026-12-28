@@ -1,2 +1,3 @@
-# Saved verdicts and spending: business data, never committed
+# Saved verdicts and spending, and traces: business data, never committed
 state/
+traces/

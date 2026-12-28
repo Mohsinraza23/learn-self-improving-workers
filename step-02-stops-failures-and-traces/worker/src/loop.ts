@@ -1,9 +1,11 @@
 import type Anthropic from "@anthropic-ai/sdk";
+import { SpanKind } from "@opentelemetry/api";
 import { RunBudget, Stop, systemClock, type Clock, type StopReason } from "./budget.ts";
 import { config } from "./config.ts";
 import { costOf } from "./prices.ts";
 import { callModel, CallFailed, type FailedAttempt, type ModelClient, type Reply } from "./retry.ts";
 import type { Tool } from "./tools.ts";
+import { brief, markFailed, noTrace, summarizeInput, type Scope } from "./tracing.ts";
 
 export interface LoopResult {
   /** Only "finished" means the model ended its turn itself. Anything else is not an answer. */
@@ -33,6 +35,8 @@ export interface LoopOptions {
   prompt: string;
   tools: Tool[];
   clock?: Clock;
+  /** Where the spans go. */
+  scope?: Scope;
   /** Called after each reply and each batch of tool results, to print or record them. */
   onReply?: (turn: number, reply: Reply, usd: number) => void;
   onResults?: (results: Anthropic.ToolResultBlockParam[]) => void;
@@ -40,7 +44,7 @@ export interface LoopOptions {
 }
 
 export async function runLoop(options: LoopOptions): Promise<LoopResult> {
-  const { client, system, prompt, tools, clock = systemClock, onReply, onResults, onFailedAttempt } = options;
+  const { client, system, prompt, tools, clock = systemClock, scope = noTrace, onReply, onResults, onFailedAttempt } = options;
   const budget = new RunBudget(config.batchLimits, clock);
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];
   const requestIds: string[] = [];
@@ -59,11 +63,12 @@ export async function runLoop(options: LoopOptions): Promise<LoopResult> {
       const params = {
         model: config.model,
         max_tokens: config.maxTokens,
-        system,
+        // The API reads the tools before the system prompt, so this one mark caches both.
+        system: [{ type: "text" as const, text: system, cache_control: { type: "ephemeral" as const } }],
         tools: tools.map((t) => t.definition),
         messages,
       };
-      const reply = await callModel(client, params, budget, clock, (attempt) => {
+      const reply = await callModel(client, params, budget, clock, scope, (attempt) => {
         if (attempt.requestId) requestIds.push(attempt.requestId);
         if (attempt.costUnknown) costUnknown++;
         onFailedAttempt?.(attempt);
@@ -89,7 +94,7 @@ export async function runLoop(options: LoopOptions): Promise<LoopResult> {
       switch (reply.stop_reason) {
         case "tool_use": {
           // 4. Run every tool asked for. 5. Return all the results in one user message.
-          const results = reply.content.filter((block) => block.type === "tool_use").map((call) => runTool(tools, call));
+          const results = reply.content.filter((block) => block.type === "tool_use").map((call) => runTool(tools, call, scope));
           messages.push({ role: "user", content: results });
           onResults?.(results);
           break;
@@ -117,13 +122,26 @@ export async function runLoop(options: LoopOptions): Promise<LoopResult> {
 }
 
 /** Exactly one result per call, matched by id. A failure goes back to the model as an error it can act on. */
-function runTool(tools: Tool[], call: Anthropic.ToolUseBlock): Anthropic.ToolResultBlockParam {
+function runTool(tools: Tool[], call: Anthropic.ToolUseBlock, { tracer, parent }: Scope): Anthropic.ToolResultBlockParam {
   const result = { type: "tool_result", tool_use_id: call.id } as const;
+  // The model wrote the name, so it may be any text. Only something shaped like a name goes in the span.
+  const name = /^[\w-]{1,64}$/.test(call.name) ? brief(call.name) : "not_a_tool_name";
+  const attributes = {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": name,
+    "gen_ai.tool.type": "function",
+    "gen_ai.tool.call.id": call.id,
+    "stockroom.tool.input_summary": summarizeInput(call.input),
+  };
+  const span = tracer.startSpan(`execute_tool ${name}`, { kind: SpanKind.INTERNAL, attributes }, parent);
   try {
     const tool = tools.find((t) => t.definition.name === call.name);
-    if (!tool) throw new Error(`There is no tool called ${call.name}.`);
+    if (!tool) throw new Error(`There is no tool called ${name}.`);
     return { ...result, content: JSON.stringify(tool.run(call.input)) };
   } catch (error) {
+    markFailed(span, "tool_error", error, 60); // short, because the message can repeat what the model sent
     return { ...result, is_error: true, content: error instanceof Error ? error.message : String(error) };
+  } finally {
+    span.end();
   }
 }

@@ -45,6 +45,7 @@ async function run(options: Partial<TriageOptions> & Pick<TriageOptions, "client
   const report = await triage(company, {
     clock: fakeClock().clock,
     stateFolder: newState(),
+    tracesFolder: join(folder, "traces"),
     print: (line) => lines.push(line),
     ...options,
   });

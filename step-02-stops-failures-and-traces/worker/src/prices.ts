@@ -35,14 +35,18 @@ export function pricesFor(model: string): ModelPrices {
   return prices;
 }
 
+/** The prompt's whole length. The API counts the cached part apart from input_tokens. */
+export function promptTokens(usage: Anthropic.Usage): number {
+  return usage.input_tokens + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0);
+}
+
 /** What one reply cost, in US dollars. */
 export function costOf(model: string, usage: Anthropic.Usage): number {
   const prices = pricesFor(model);
   const written = usage.cache_creation_input_tokens ?? 0;
   const written1h = usage.cache_creation?.ephemeral_1h_input_tokens ?? 0;
   const read = usage.cache_read_input_tokens ?? 0;
-  const promptTokens = usage.input_tokens + written + read; // cached tokens count towards the length too
-  const rates = promptTokens > prices.longPromptOver ? prices.longPrompt : prices.standard;
+  const rates = promptTokens(usage) > prices.longPromptOver ? prices.longPrompt : prices.standard;
 
   const usd =
     (usage.input_tokens * rates.input +
@@ -54,4 +58,15 @@ export function costOf(model: string, usage: Anthropic.Usage): number {
   // A cost that isn't a number would never reach any cap.
   if (!Number.isFinite(usd)) throw new Error("The reply has no usable token counts, so its cost is unknown.");
   return usd;
+}
+
+/** What the same tokens would have cost if no part of the prompt had been cached. */
+export function uncachedCostOf(model: string, usage: Anthropic.Usage): number {
+  return costOf(model, {
+    ...usage,
+    input_tokens: promptTokens(usage),
+    cache_creation: null,
+    cache_creation_input_tokens: 0,
+    cache_read_input_tokens: 0,
+  });
 }
